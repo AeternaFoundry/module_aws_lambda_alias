@@ -13,5 +13,12 @@ resource "aws_lambda_alias" "lambda_aliases" {
       additional_version_weights = routing_config.value.additional_version_weights
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      update = timeouts.value.update
+    }
+  }
 }
 

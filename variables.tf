@@ -10,6 +10,8 @@ Optional:
     - region
     - routing_config (block):
         - additional_version_weights (optional)
+    - timeouts (block):
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +22,9 @@ EOT
     region           = optional(string)
     routing_config = optional(object({
       additional_version_weights = optional(map(number))
+    }))
+    timeouts = optional(object({
+      update = optional(string)
     }))
   }))
 }
